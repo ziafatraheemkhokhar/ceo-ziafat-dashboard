@@ -1,0 +1,436 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Modern Color System - Light Mode */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    
+    /* Surface Colors */
+    --surface: 0 0% 99%;
+    --surface-secondary: 220 14% 96%;
+    --surface-tertiary: 220 13% 91%;
+    
+    /* Executive Blue Palette */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 217 91% 70%;
+    --primary-dark: 217 91% 50%;
+    
+    /* Semantic Colors */
+    --success: 142 76% 36%;
+    --success-light: 142 76% 46%;
+    --warning: 38 92% 50%;
+    --warning-light: 38 92% 60%;
+    --danger: 0 84% 60%;
+    --danger-light: 0 84% 70%;
+    --info: 199 89% 48%;
+    --info-light: 199 89% 58%;
+    
+    /* Neutral Scale */
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    
+    /* Borders & UI Elements */
+    --border: 214.3 31.8% 91.4%;
+    --border-strong: 214.3 31.8% 81.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    
+    /* Chart Colors */
+    --chart-1: 217 91% 60%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 199 89% 48%;
+    --chart-6: 0 84% 60%;
+    --chart-7: 217 91% 70%;
+    --chart-8: 142 76% 46%;
+  }
+
+  .dark {
+    /* Dark Mode - Executive Theme */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    
+    /* Dark Surface Colors */
+    --surface: 222.2 84% 7%;
+    --surface-secondary: 222.2 84% 10%;
+    --surface-tertiary: 222.2 84% 13%;
+    
+    /* Executive Blue Dark */
+    --primary: 217 91% 60%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary-light: 217 91% 70%;
+    --primary-dark: 217 91% 50%;
+    
+    /* Semantic Colors Dark */
+    --success: 142 76% 46%;
+    --success-light: 142 76% 56%;
+    --warning: 38 92% 60%;
+    --warning-light: 38 92% 70%;
+    --danger: 0 84% 65%;
+    --danger-light: 0 84% 75%;
+    --info: 199 89% 58%;
+    --info-light: 199 89% 68%;
+    
+    /* Dark Neutral Scale */
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    
+    /* Dark Borders & UI */
+    --border: 217.2 32.6% 17.5%;
+    --border-strong: 217.2 32.6% 25%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv01", "cv03", "cv04", "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  /* Modern Typography Scale */
+  h1 {
+    @apply text-5xl lg:text-6xl font-bold tracking-tight;
+    font-weight: 800;
+  }
+  
+  h2 {
+    @apply text-4xl lg:text-5xl font-bold tracking-tight;
+    font-weight: 700;
+  }
+  
+  h3 {
+    @apply text-3xl lg:text-4xl font-semibold tracking-tight;
+  }
+  
+  h4 {
+    @apply text-2xl lg:text-3xl font-semibold tracking-tight;
+  }
+  
+  h5 {
+    @apply text-xl lg:text-2xl font-medium;
+  }
+  
+  h6 {
+    @apply text-lg lg:text-xl font-medium;
+  }
+  
+  /* Focus Styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* Modern Card System */
+  .executive-card {
+    @apply backdrop-blur-xl border border-border/50 rounded-xl shadow-lg;
+    background: linear-gradient(135deg, 
+      hsl(var(--surface)) 0%, 
+      hsl(var(--surface-secondary) / 0.5) 100%);
+  }
+  
+  .executive-card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:scale-[1.01];
+  }
+  
+  /* Modern Gradient System */
+  .gradient-executive {
+    background: linear-gradient(135deg, #4285f4 0%, #1a73e8 100%);
+  }
+  
+  .gradient-success-modern {
+    background: linear-gradient(135deg, #0f9d58 0%, #0d7a46 100%);
+  }
+  
+  .gradient-warning-modern {
+    background: linear-gradient(135deg, #f9ab00 0%, #f4b400 100%);
+  }
+  
+  .gradient-danger-modern {
+    background: linear-gradient(135deg, #ea4335 0%, #d33b27 100%);
+  }
+  
+  /* Modern Button System */
+  .btn-executive {
+    @apply px-6 py-3 bg-primary text-primary-foreground rounded-xl font-medium;
+    @apply transition-all duration-200 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98];
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-dark)) 100%);
+  }
+  
+  .btn-ghost {
+    @apply px-6 py-3 hover:bg-muted rounded-xl font-medium transition-all duration-200;
+  }
+  
+  /* Modern Input System */
+  .input-executive {
+    @apply w-full px-4 py-3 bg-surface dark:bg-surface-secondary border border-border rounded-xl;
+    @apply focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200;
+    @apply placeholder:text-muted-foreground;
+  }
+  
+  /* Data Display Components */
+  .stat-value {
+    @apply text-3xl lg:text-4xl font-bold tracking-tight;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .stat-label {
+    @apply text-sm text-muted-foreground font-medium uppercase tracking-wider;
+  }
+  
+  /* Modern Badge System */
+  .badge-executive {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+    @apply border backdrop-blur-sm;
+  }
+  
+  .badge-success {
+    @apply bg-success/10 text-success border-success/20;
+  }
+  
+  .badge-warning {
+    @apply bg-warning/10 text-warning border-warning/20;
+  }
+  
+  .badge-danger {
+    @apply bg-danger/10 text-danger border-danger/20;
+  }
+  
+  .badge-info {
+    @apply bg-info/10 text-info border-info/20;
+  }
+  
+  /* Skeleton Loading States */
+  .skeleton-modern {
+    @apply animate-pulse bg-gradient-to-r from-muted to-muted/50 rounded-lg;
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+  }
+  
+  /* Modern Scrollbar */
+  .scrollbar-modern {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+  
+  .scrollbar-modern::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .scrollbar-modern::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-modern::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted));
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  
+  .scrollbar-modern::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+@layer utilities {
+  /* Modern Text Utilities */
+  .text-display-2xl {
+    @apply text-7xl font-bold tracking-tight;
+  }
+  
+  .text-display-xl {
+    @apply text-6xl font-bold tracking-tight;
+  }
+  
+  .text-display-lg {
+    @apply text-5xl font-bold tracking-tight;
+  }
+  
+  .text-display-md {
+    @apply text-4xl font-bold tracking-tight;
+  }
+  
+  .text-display-sm {
+    @apply text-3xl font-semibold tracking-tight;
+  }
+  
+  .text-body-lg {
+    @apply text-lg leading-relaxed;
+  }
+  
+  .text-body {
+    @apply text-base leading-relaxed;
+  }
+  
+  .text-body-sm {
+    @apply text-sm leading-relaxed;
+  }
+  
+  .text-caption {
+    @apply text-xs text-muted-foreground;
+  }
+  
+  .text-overline {
+    @apply text-xs uppercase tracking-wider font-medium text-muted-foreground;
+  }
+  
+  /* Modern Animation Classes */
+  .animate-fade-in {
+    animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  /* Glassmorphism Effects */
+  .glass-effect {
+    @apply backdrop-blur-xl bg-white/10 dark:bg-black/10;
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+  }
+  
+  /* Modern Shadows */
+  .shadow-executive {
+    box-shadow: 
+      0 4px 6px -1px rgb(0 0 0 / 0.1),
+      0 2px 4px -2px rgb(0 0 0 / 0.1),
+      0 0 0 1px rgb(0 0 0 / 0.05);
+  }
+  
+  .shadow-glow {
+    box-shadow: 
+      0 0 20px -5px hsl(var(--primary) / 0.3),
+      0 0 40px -10px hsl(var(--primary) / 0.2);
+  }
+}
+
+/* Modern Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Custom Focus Ring */
+*:focus-visible {
+  @apply outline-none ring-2 ring-primary/50 ring-offset-2 ring-offset-background;
+}
+
+/* Selection Colors */
+::selection {
+  background-color: hsl(var(--primary) / 0.2);
+  color: hsl(var(--primary));
+}
+
+/* Modern Transitions */
+* {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Responsive Utilities */
+@media (max-width: 640px) {
+  .recharts-wrapper {
+    font-size: 12px;
+  }
+  
+  .recharts-cartesian-axis-tick-value {
+    font-size: 10px;
+  }
+  
+  .recharts-legend-item-text {
+    font-size: 11px;
+  }
+}
+
+/* Touch-friendly Mobile Buttons */
+@media (max-width: 768px) {
+  button, .btn-executive, .btn-ghost {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Prevent horizontal scroll on mobile */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Responsive Card Padding */
+@media (max-width: 640px) {
+  .card-executive {
+    padding: 0.75rem;
+  }
+}
